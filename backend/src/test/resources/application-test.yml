@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:repolens_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+app:
+  frontend-url: http://localhost:3000
+  cookie-secure: false
+  jwt-secret: test-jwt-secret-key-at-least-32-characters-long
+  token-encryption-key: test-aes-encryption-key-at-least-32-chars
+  demo-mode: true
+  sync-poll-ms: 6000000
+  github:
+    client-id: test-client-id
+    client-secret: test-client-secret
+    redirect-uri: http://localhost:8080/api/auth/github/callback
+    webhook-secret: test-webhook-secret
